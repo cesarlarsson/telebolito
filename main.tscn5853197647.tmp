@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3 uid="uid://y4dao4t85fwa"]
+
+[ext_resource type="PackedScene" uid="uid://c4k6b2e5tio1k" path="res://raqueta.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://bmdx0xou563dy" path="res://ball.tscn" id="2_0xm2m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7dm0k"]
+size = Vector2(1280, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ig7tw"]
+size = Vector2(50, 720)
+
+[node name="Main" type="Node2D"]
+
+[node name="wall1" type="StaticBody2D" parent="."]
+position = Vector2(0, -25)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wall1"]
+position = Vector2(640, 0)
+shape = SubResource("RectangleShape2D_7dm0k")
+
+[node name="wall2" type="StaticBody2D" parent="."]
+position = Vector2(0, 745)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wall2"]
+position = Vector2(640, 0)
+shape = SubResource("RectangleShape2D_7dm0k")
+
+[node name="arco1" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="arco1"]
+position = Vector2(-25, 360)
+shape = SubResource("RectangleShape2D_ig7tw")
+
+[node name="arco2" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="arco2"]
+position = Vector2(1305, 360)
+shape = SubResource("RectangleShape2D_ig7tw")
+
+[node name="raqueta1" parent="." instance=ExtResource("1_ig7tw")]
+
+[node name="ball" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(630, 538)
