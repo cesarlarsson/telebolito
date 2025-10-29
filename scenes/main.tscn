@@ -1,0 +1,114 @@
+[gd_scene load_steps=14 format=3 uid="uid://y4dao4t85fwa"]
+
+[ext_resource type="Script" uid="uid://c7gxbrrdykyug" path="res://scripts/level.gd" id="1_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://c4k6b2e5tio1k" path="res://scenes/raqueta.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://bmdx0xou563dy" path="res://scenes/ball.tscn" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://88e4ghw3d1ck" path="res://scripts/oponente.gd" id="2_h2yge"]
+[ext_resource type="Texture2D" uid="uid://b13kh37qpxbi3" path="res://assets/court-soccer.png" id="2_o6xl0"]
+[ext_resource type="AudioStream" uid="uid://bipd0qxkunqvp" path="res://assets/audio-bounce.ogg" id="5_lquwl"]
+[ext_resource type="FontFile" uid="uid://s15272omc2m3" path="res://assets/retro.ttf" id="6_272bh"]
+[ext_resource type="PackedScene" uid="uid://cpr4tq7cv73bv" path="res://scenes/player.tscn" id="8_tipki"]
+[ext_resource type="PackedScene" uid="uid://dmms5pigw2kpx" path="res://scenes/ai_player.tscn" id="9_85g3d"]
+[ext_resource type="AudioStream" uid="uid://cvx2iq4dfr3wb" path="res://assets/score.ogg" id="10_choun"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7dm0k"]
+size = Vector2(1280, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ig7tw"]
+size = Vector2(50, 720)
+
+[sub_resource type="FontVariation" id="FontVariation_lquwl"]
+base_font = ExtResource("6_272bh")
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_1bvp3")
+
+[node name="court" type="Node2D" parent="."]
+
+[node name="Court" type="Sprite2D" parent="court"]
+position = Vector2(640, 360)
+texture = ExtResource("2_o6xl0")
+
+[node name="wall1" type="StaticBody2D" parent="court"]
+position = Vector2(0, -25)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="court/wall1"]
+position = Vector2(640, 0)
+shape = SubResource("RectangleShape2D_7dm0k")
+
+[node name="wall2" type="StaticBody2D" parent="court"]
+position = Vector2(0, 745)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="court/wall2"]
+position = Vector2(640, 0)
+shape = SubResource("RectangleShape2D_7dm0k")
+
+[node name="arco1" type="Area2D" parent="court"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="court/arco1"]
+position = Vector2(-25, 360)
+shape = SubResource("RectangleShape2D_ig7tw")
+
+[node name="arco2" type="Area2D" parent="court"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="court/arco2"]
+position = Vector2(1305, 360)
+shape = SubResource("RectangleShape2D_ig7tw")
+
+[node name="raqueta1" parent="." instance=ExtResource("1_ig7tw")]
+modulate = Color(0.136471, 0.85143, 0.701195, 1)
+position = Vector2(40, 359)
+
+[node name="Oponent" parent="." instance=ExtResource("1_ig7tw")]
+modulate = Color(0.737255, 0.0431373, 0.054902, 1)
+position = Vector2(1239, 362)
+script = ExtResource("2_h2yge")
+
+[node name="ball" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(640, 360)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_lquwl")
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("8_tipki")]
+position = Vector2(131, 0)
+
+[node name="AI Player" parent="." instance=ExtResource("9_85g3d")]
+position = Vector2(1098, 71)
+
+[node name="score" type="Node2D" parent="."]
+
+[node name="Marcardor" type="Label" parent="score"]
+offset_left = 730.0
+offset_top = 77.0
+offset_right = 862.0
+offset_bottom = 154.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("FontVariation_lquwl")
+theme_override_font_sizes/font_size = 60
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="MarcardorOponente" type="Label" parent="score"]
+offset_left = 276.0
+offset_top = 80.0
+offset_right = 636.0
+offset_bottom = 157.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("FontVariation_lquwl")
+theme_override_font_sizes/font_size = 60
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="goalSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_choun")
+
+[connection signal="body_entered" from="court/arco1" to="." method="_on_arco_1_body_entered"]
+[connection signal="body_entered" from="court/arco2" to="." method="_on_arco_2_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

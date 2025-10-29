@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://gf0uumd0vk32"
-path="res://.godot/imported/court.svg-a52b8a11b10fd0c6016366469d63c4d8.ctex"
+uid="uid://c7aru3s6adkm6"
+path="res://.godot/imported/court-soccer.svg-42e105e41daa59d675b80b2416635d4b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://court.svg"
-dest_files=["res://.godot/imported/court.svg-a52b8a11b10fd0c6016366469d63c4d8.ctex"]
+source_file="res://assets/court-soccer.svg"
+dest_files=["res://.godot/imported/court-soccer.svg-42e105e41daa59d675b80b2416635d4b.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://7cav7s7sgo63"
-path="res://.godot/imported/Adobe Express - file(1).png-e2f2f6759ddca59f862ce42e3444c369.ctex"
+uid="uid://b13kh37qpxbi3"
+path="res://.godot/imported/court-soccer.png-78aae0e1c478ad044ead69c418d749a7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Adobe Express - file(1).png"
-dest_files=["res://.godot/imported/Adobe Express - file(1).png-e2f2f6759ddca59f862ce42e3444c369.ctex"]
+source_file="res://assets/court-soccer.png"
+dest_files=["res://.godot/imported/court-soccer.png-78aae0e1c478ad044ead69c418d749a7.ctex"]
 
 [params]
 

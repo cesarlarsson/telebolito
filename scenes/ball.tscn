@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://bmdx0xou563dy"]
 
-[ext_resource type="Script" uid="uid://b1adtfr0gw8ql" path="res://ball.gd" id="1_41u45"]
-[ext_resource type="Texture2D" uid="uid://7cav7s7sgo63" path="res://Adobe Express - file(1).png" id="1_x8fbi"]
+[ext_resource type="Script" uid="uid://b1adtfr0gw8ql" path="res://scripts/ball.gd" id="1_41u45"]
+[ext_resource type="Texture2D" uid="uid://du6tfmn5il2tl" path="res://assets/ball.png" id="2_cxlvu"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_41u45"]
 radius = 36.0
@@ -11,8 +11,8 @@ script = ExtResource("1_41u45")
 
 [node name="AdobeExpress-File(1)" type="Sprite2D" parent="."]
 position = Vector2(-3.8147e-06, 0)
-scale = Vector2(0.113915, 0.113915)
-texture = ExtResource("1_x8fbi")
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_cxlvu")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, 1)
