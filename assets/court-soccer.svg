@@ -28,8 +28,8 @@
      inkscape:deskcolor="#505050"
      inkscape:document-units="mm"
      inkscape:zoom="0.17972959"
-     inkscape:cx="1335.3394"
-     inkscape:cy="1610.7532"
+     inkscape:cx="1340.9033"
+     inkscape:cy="1165.64"
      inkscape:window-width="1920"
      inkscape:window-height="1129"
      inkscape:window-x="-8"
@@ -43,7 +43,9 @@
        xlink:href="#DiamondPlate"
        preserveAspectRatio="xMidYMid"
        id="pattern2"
-       patternTransform="matrix(0.41523125,-0.39387627,0.37899947,0.39954787,220.64473,1073.941)" />
+       patternTransform="matrix(0.41523125,-0.39387627,0.37899947,0.39954787,220.64473,1073.941)"
+       x="0"
+       y="0" />
     <pattern
        patternUnits="userSpaceOnUse"
        width="83"
@@ -51,7 +53,7 @@
        preserveAspectRatio="xMidYMid"
        id="DiamondPlate"
        inkscape:stockid="Diamond Plate"
-       style="fill:#2d5418;fill-opacity:1.0"
+       style="fill:#65dc54;fill-opacity:1"
        patternTransform="matrix(0.35355339,0.35355339,-0.35355339,0.35355339,0,0)"
        x="0"
        y="0"
@@ -213,7 +215,7 @@
        y="0"
        inkscape:label="fondo" />
     <rect
-       style="display:inline;fill:url(#pattern2);fill-opacity:1;stroke:#ffffff;stroke-width:9.99993;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;opacity:1"
+       style="display:inline;fill:url(#pattern2);fill-opacity:1;stroke:#ffffff;stroke-width:11.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;opacity:1"
        id="rect1"
        width="1280"
        height="720"
@@ -221,8 +223,8 @@
        y="5.7965622"
        inkscape:label="pasto" />
     <path
-       style="display:inline;fill:#38688f;fill-opacity:0.504726;stroke:#cfcfcf;stroke-width:5.29167;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
-       d="M 653.32757,5.7965652 644.99996,719.88503"
+       style="display:inline;fill:#38688f;fill-opacity:0.504726;stroke:#ffffff;stroke-width:11;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+       d="M 650.97344,5.7965652 642.64583,719.88503"
        id="path1" />
     <rect
        style="fill:none;fill-opacity:0.504726;stroke:#ffffff;stroke-width:8.166;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1;stroke-dasharray:none"

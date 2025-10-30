@@ -1,9 +1,7 @@
-[gd_scene load_steps=14 format=3 uid="uid://y4dao4t85fwa"]
+[gd_scene load_steps=12 format=3 uid="uid://y4dao4t85fwa"]
 
 [ext_resource type="Script" uid="uid://c7gxbrrdykyug" path="res://scripts/level.gd" id="1_1bvp3"]
-[ext_resource type="PackedScene" uid="uid://c4k6b2e5tio1k" path="res://scenes/raqueta.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://bmdx0xou563dy" path="res://scenes/ball.tscn" id="2_0xm2m"]
-[ext_resource type="Script" uid="uid://88e4ghw3d1ck" path="res://scripts/oponente.gd" id="2_h2yge"]
 [ext_resource type="Texture2D" uid="uid://b13kh37qpxbi3" path="res://assets/court-soccer.png" id="2_o6xl0"]
 [ext_resource type="AudioStream" uid="uid://bipd0qxkunqvp" path="res://assets/audio-bounce.ogg" id="5_lquwl"]
 [ext_resource type="FontFile" uid="uid://s15272omc2m3" path="res://assets/retro.ttf" id="6_272bh"]
@@ -55,15 +53,6 @@ shape = SubResource("RectangleShape2D_ig7tw")
 position = Vector2(1305, 360)
 shape = SubResource("RectangleShape2D_ig7tw")
 
-[node name="raqueta1" parent="." instance=ExtResource("1_ig7tw")]
-modulate = Color(0.136471, 0.85143, 0.701195, 1)
-position = Vector2(40, 359)
-
-[node name="Oponent" parent="." instance=ExtResource("1_ig7tw")]
-modulate = Color(0.737255, 0.0431373, 0.054902, 1)
-position = Vector2(1239, 362)
-script = ExtResource("2_h2yge")
-
 [node name="ball" parent="." instance=ExtResource("2_0xm2m")]
 position = Vector2(640, 360)
 
@@ -73,10 +62,10 @@ stream = ExtResource("5_lquwl")
 [node name="Timer" type="Timer" parent="."]
 
 [node name="Player" parent="." instance=ExtResource("8_tipki")]
-position = Vector2(131, 0)
+position = Vector2(40, 300)
 
 [node name="AI Player" parent="." instance=ExtResource("9_85g3d")]
-position = Vector2(1098, 71)
+position = Vector2(1230, 300)
 
 [node name="score" type="Node2D" parent="."]
 

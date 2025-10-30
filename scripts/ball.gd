@@ -8,7 +8,6 @@ var is_moving = false
 @onready var wall_1: StaticBody2D = $"../wall1" 
 @onready var wall_2: StaticBody2D = $"../wall2"
 @onready var audio_stream_player: AudioStreamPlayer = $"../AudioStreamPlayer"
-@onready var raqueta_1: CharacterBody2D = $"../raqueta1"
 @onready var timer: Timer = $"../Timer"
 
 func _ready():
@@ -17,10 +16,7 @@ func _ready():
 
 func reset_ball():
 	timer.stop()
-	print(raqueta_1.position.x)
-	if raqueta_1.position.x > 40:
-		print("Cambio")
-	speed = 1650
+	speed = 850
 	# Es mejor que 'direction' sea una magnitud fija para el rebote
 	direction = Vector2([-1,1][randi()%2], [-1,1][randi()%2]).normalized() 
 	is_moving = true;
