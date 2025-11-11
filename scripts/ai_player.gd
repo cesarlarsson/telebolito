@@ -6,6 +6,8 @@ var move_by : int
 var win_height : int
 var p_height : int
 @onready var ball: Ball = $"../ball"
+@onready var main: Node2D = $".."
+
 
 
 # Called when the node enters the scene tree for the first time.
@@ -15,6 +17,9 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	if get_tree().paused or main.GameRunning==false:
+		print("El juego está pausado")
+		return null
 	#move paddle towards ball
 	ball_pos = ball.position
 	dist = position.y - ball_pos.y

@@ -1,10 +1,12 @@
-# SmartTenis (Telebolito)
+# SmartPong (Telebolito)
 
 A tennis/pong-style game built with Godot Engine 4.4.
 
+![Game Preview](preview.png)
+
 ## Description
 
-SmartTenis is a classic pong game featuring player vs AI gameplay. Control your paddle to hit the ball past your opponent and score points. The AI opponent automatically tracks and responds to the ball's position.
+SmartPong is a classic pong game featuring player vs AI gameplay. Control your paddle to hit the ball past your opponent and score points. The AI opponent automatically tracks and responds to the ball's position.
 
 ## Requirements
 

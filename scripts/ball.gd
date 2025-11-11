@@ -12,7 +12,7 @@ var is_moving = false
 
 func _ready():
 	randomize()
-	reset_ball()
+	#reset_ball()
 
 func reset_ball():
 	timer.stop()
