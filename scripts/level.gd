@@ -3,15 +3,43 @@ extends Node2D
 
 var PlayerScore = 0
 var OponenteScore = 0
+var GameRunning = false
 const PADDLE_SPEED : int = 500
 @onready var marcardor: Label = $score/Marcardor
 @onready var marcardor_oponente: Label = $score/MarcardorOponente
 @onready var timer: Timer = $Timer
 @onready var court: Node2D = $court
 @onready var goal_sound: AudioStreamPlayer = $goalSound
+@onready var label: Label = $CanvasLayer/Label
+@onready var player: StaticBody2D = $Player
+@onready var ai_player: StaticBody2D = $"AI Player"
+
+
 
 func _ready() -> void:
-	_restart_game()
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	# Configurar los nodos que deben pausarse
+	ball.process_mode = Node.PROCESS_MODE_PAUSABLE
+	player.process_mode = Node.PROCESS_MODE_PAUSABLE  
+	ai_player.process_mode = Node.PROCESS_MODE_PAUSABLE  
+
+func _input(event):
+	# Usar _unhandled_input es mejor, pero aquí está la solución con _input
+	# Verificar si es el evento de presionar la tecla (no mantenerla presionada)
+	if event.is_action_pressed("ui_select") or (event is InputEventKey and event.pressed and event.keycode == KEY_SPACE and not event.echo):
+		print("Espacio presionado")
+		print("Pausado:", get_tree().paused)
+		
+		if !GameRunning:
+			GameRunning = true 
+			_restart_game()
+			label.hide()
+		elif get_tree().paused:  # Si está pausado, despausar
+			get_tree().paused = false
+			label.hide()
+		else:  # Si está corriendo, pausar
+			get_tree().paused = true
+			label.show()
 
 func _process(delta: float):
 	marcardor.text = str(PlayerScore)
